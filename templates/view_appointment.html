@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .appointment-table {
+        width: 80%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .appointment-table th, .appointment-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .appointment-table th {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+    .appointment-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .appointment-table tr:hover {
+        background-color: #f1f1f1;
+    }
+</style>
+<h2 style="text-align: center; color: #0d6efd; margin-top: 20px;">Appointments for Dr. {{ doctor.name }}</h2>
+<table class="appointment-table">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.patient.full_name }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.status }}</td>
+            <td>
+                <form method="post" action="{% url 'approve_appointment' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button type="submit" class="btn">Approve</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No appointments scheduled.</td>
+        </tr>
+        
+    </tbody>
+</table>
+{% endblock %}

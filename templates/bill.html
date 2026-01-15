@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .billing-form {
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .billing-form h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+
+    .billing-form label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .billing-form input[type="text"],
+    .billing-form input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .billing-form button {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .billing-form button:hover {
+        background-color: #1e7e34;
+    }
+</style>
+
+<div class="billing-form">
+    <h2>Patient Billing</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Patient:</label>
+        <select name="patient" required>
+            {% for patient in patients %}
+                <option value="{{ patient.id }}">{{ patient.full_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Service Charges:</label>
+        <input type="number" name="service" required>
+
+        <label>Doctor Fees:</label>
+        <input type="number" name="doctor_fee" required>
+
+        <label>Medicine Cost:</label>
+        <input type="number" name="medicine" required>
+
+        <button type="submit">Generate Bill</button>
+    </form>
+</div>
+
+{% endblock %}

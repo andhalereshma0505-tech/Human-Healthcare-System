@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .appointment-form {
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .appointment-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0d6efd;
+    }
+
+    .appointment-form label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .appointment-form input,
+    .appointment-form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .appointment-form button {
+        width: 100%;
+        padding: 12px;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .appointment-form button:hover {
+        background-color: #084298;
+    }
+</style>
+
+<div class="appointment-form">
+    <h2>Doctor Appointment Form</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Doctor:</label>
+        <select name="doctor" required>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">{{ doctor.name }} - {{ doctor.specialization }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Date:</label>
+        <input type="date" name="date" required>
+
+        <label>Time:</label>
+        <input type="time" name="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</div>
+
+{% endblock %}

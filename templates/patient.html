@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .patient-form {
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .patient-form h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+
+    .patient-form label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .patient-form input[type="text"],
+    .patient-form input[type="number"],
+    .patient-form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    .gender-group {
+        margin-bottom: 15px;
+    }
+
+    .gender-group input {
+        margin-right: 5px;
+    }
+
+    .patient-form textarea {
+        resize: vertical;
+        height: 80px;
+    }
+
+    .patient-form button {
+        width: 100%;
+        padding: 12px;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .patient-form button:hover {
+        background-color: #084298;
+    }
+</style>
+
+<div class="patient-form">
+    <h2>Patient Registration</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+{% endblock %}

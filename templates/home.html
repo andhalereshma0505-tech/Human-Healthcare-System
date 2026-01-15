@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% comment %} <style>
+    .home-container {
+        max-width: 700px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .home-container h1 {
+        color: #0d6efd;
+        margin-bottom: 10px;
+    }
+
+    .home-container ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+    }
+
+    .home-container ul li {
+        margin: 15px 0;
+    }
+
+    .home-container ul li a {
+        display: block;
+        padding: 12px;
+        background-color: #f1f5ff;
+        color: #0d6efd;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .home-container ul li a:hover {
+        background-color: #0d6efd;
+        color: white;
+    }
+</style>
+
+<div class="home-container">
+    <h1>Human Health Care System</h1>
+    <hr>
+
+    <ul>
+        <li><a href="{% url 'appointment' %}">Doctor Appointment</a></li>
+        <li><a href="{% url 'patient' %}">Patient Registration</a></li>
+        <li><a href="{% url 'doctor_registration' %}">Doctor</a></li>
+        <li><a href="{% url 'bill' %}">Billing</a></li>
+        <li><a href="{% url 'success' %}">Success</a></li>
+        <li><a href="{% url 'home' %}">Home</a></li>
+    </ul>
+</div> {% endcomment %}
+{% endblock %}
+

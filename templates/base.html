@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Human Health Care System</title>
+    <style>
+        /* ===== GLOBAL ===== */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f8fb;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #ffffff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px  rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url("{% static 'healthcare/hospital.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: bold;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background: #28a745;
+            padding: 12px 25px;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            padding: 50px 0;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1e272e;
+            color: white;
+            padding: 40px 0 10px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .footer a {
+            color: #28a745;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+
+    <!-- Optional External CSS -->
+    <link rel="stylesheet" href="{% static 'healthcare/style.css' %}">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="logo">HealthCare System</div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated and not user.is_staff %}
+            <a href="{% url 'appointment' %}">Book Appointment</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% elif user.is_authenticated and user.is_staff %}
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="{% url 'viewappointment' %}">View Appointments</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'patient' %}">Patient Register</a>
+            <a href="{% url 'doctor_registration' %}">Doctors Registration</a>
+        {% endif %}
+        {% if user.is_authenticated %}
+            <a href="{% url 'bill' %}">Bill</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div>
+        <h1>Your Health, Our Priority</h1>
+        <p>Book appointments online, manage patients, and view services seamlessly.</p>
+        <a href="{% url 'appointment' %}" class="btn">Book Appointment</a>
+    </div>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="content container">
+    {% block content %}
+    <!-- Page-specific content will appear here -->
+    {% endblock %}
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h3>Human Health Care</h3>
+            <p>Your trusted partner in medical care and services.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="{% url 'home' %}">Home</a><br>
+            <a href="{% url 'appointment' %}">Appointments</a><br>
+            <a href="{% url 'patient' %}">Patients</a><br>
+            <a href="{% url 'doctor_registration' %}">Doctor</a><br>
+            <a href="{% url 'bill' %}">Bill</a>
+        </div>
+
+        <div>
+            <h4>Contact Us</h4>
+            <p>📍 Pune, India</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉ contact@healthcare.com</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Human Health Care System | All Rights Reserved
+    </div>
+</footer>
+
+</body>
+</html>
